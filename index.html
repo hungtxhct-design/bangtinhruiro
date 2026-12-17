@@ -95,6 +95,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;di
 <div class="read"><span class="big" id="ratio1">–</span><span class="note" style="margin:0">Tài sản ký quỹ ròng ÷ Ký quỹ yêu cầu</span></div>
 <div class="scale" id="sc1"></div>
 </div>
+<div class="ovr" id="ov1" hidden></div>
 <dl class="kv">
 <dt>Vốn tài khoản</dt><dd id="r-von"></dd>
 <dt>Tổng lãi/lỗ tạm tính</dt><dd id="r-pl"></dd>
@@ -113,6 +114,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;di
 .ph button{min-height:36px;font-size:13px;color:#d92d20}
 .out{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .warn{color:#d92d20;font-weight:700;font-size:13px}
+.ovr{margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--do);color:#fff;font-weight:700;font-size:14px;line-height:1.45}.ovr[hidden]{display:none}
 </style>
 <section>
 <div class="row" style="margin-bottom:10px"><h2 style="margin:0;font-size:17px">Vị thế đang mở</h2><span class="note" id="sample1" style="margin:0"></span></div>
@@ -156,6 +158,7 @@ td .st{font-size:12px;padding:3px 8px}
 <div class="read"><span class="big" id="ratio2">–</span><span class="note" style="margin:0" id="bq-avg"></span></div>
 <div class="scale" id="sc2"></div>
 </div>
+<div class="ovr" id="ov2" hidden></div>
 <dl class="kv" id="bq-kv"></dl>
 </section>
 <section class="card">
@@ -297,6 +300,8 @@ $('ratio1').textContent=pct(ratio);setSt($('st1'),ratio);scale($('sc1'),ratio);
 $('r-von').textContent=vnd(V);sg($('r-pl'),sPL);$('r-ts').textContent=vnd(ts);$('r-kq').textContent=vnd(sKQ);
 $('r-nop').textContent=vnd(Math.max(0,sKQ*t[0]-ts));$('r-cam').textContent=vnd(Math.max(0,ts-sKQ*t[0]));$('r-do').textContent=vnd(Math.max(0,ts-sKQ*t[1]));
 $('sample1').textContent=S.ex1?'Số đang hiện là ví dụ':'';
+const ov=(el,kq,extra)=>{if(!(kq>0)){el.hidden=true;return}if(!(V0>0)){el.hidden=false;el.textContent='⚠ Chưa nhập vốn tài khoản – chưa kiểm tra được ký quỹ.';return}if(kq<=V0){el.hidden=true;return}el.hidden=false;el.textContent=`⚠ Ký quỹ yêu cầu ${vnd(kq)} VƯỢT vốn ${vnd(V0)} (thiếu ${vnd(kq-V0)}). Không đủ vốn để mở khối lượng này.`+(extra||'')};
+ov($('ov1'),sKQ);
 /* tab 2 */
 const d=spec(S.bq.ma),g=num(S.bq.g),dir=S.bq.dir==='Bán'?-1:1;
 $('bq-info').textContent=d?`${d[1]} · Đơn vị giá ${d[7]||'–'} · 1 đơn vị giá = ${d[8]==null?'chưa có đặc tả':d[8].toLocaleString('vi-VN')+' '+d[5]}/lot · Ký quỹ ${S.loai.toLowerCase()} ${vnd(kqLot(d))}/lot`:'';
@@ -311,6 +316,7 @@ $('ratio2').textContent=pct(r2);setSt($('st2'),r2);scale($('sc2'),r2);
 $('bq-avg').textContent=L>0?`Giá bình quân ${pr(avg)} · ${L.toLocaleString('vi-VN')} lot`:'';
 $('bq-kv').innerHTML=`<dt>Tổng ký quỹ yêu cầu</dt><dd>${vnd(KQ)}</dd><dt>Lãi/lỗ tạm tính</dt><dd class="${v2<0?'neg':v2>0?'pos':''}">${vnd(v2)}</dd><dt>Tài sản ký quỹ ròng</dt><dd>${vnd(ts2)}</dd><dt>Giá thị trường chạm ngưỡng CAM</dt><dd>${at(0)}</dd><dt>Giá thị trường chạm ngưỡng ĐỎ</dt><dd>${at(1)}</dd><dt>Giá CHÁY TK</dt><dd>${at(2)}</dd><dt>Tiền cần nộp để về ngưỡng cam</dt><dd>${vnd(Math.max(0,KQ*t[0]-ts2))}</dd>`;
 $('sample2').textContent=S.ex2?'Số đang hiện là ví dụ':'';
+const kl=d?kqLot(d):0;ov($('ov2'),KQ,kl>0&&V0>0?(V0<kl?` Vốn chưa đủ ký quỹ cho 1 lot ${d[2]} (cần ${vnd(kl)}/lot).`:` Vốn hiện tại chỉ đủ ký quỹ tối đa ${Math.floor(V0/kl).toLocaleString('vi-VN')} lot ${d[2]}.`):'');
 save()}
 
 /* điều hướng */
