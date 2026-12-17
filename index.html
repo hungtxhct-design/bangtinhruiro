@@ -202,8 +202,7 @@ td .st{font-size:12px;padding:3px 8px}
 </main>
 
 <script>
-{
-const D=[["Nông sản","Dầu Đậu Tương","ZLE","CBOT",2310,"USD",72293760,"cent/lb",600],["Nông sản","Dầu Đậu Tương Micro","MZL","CBOT",231,"USD",7229376,"cent/lb",60],["Nông sản","Đậu Tương","ZSE","CBOT",2830,"USD",88567680,"cent/bu",50],["Nông sản","Đậu Tương Mini","XB","CBOT",566,"USD",17713536,"cent/bu",10],["Nông sản","Đậu Tương Micro","MZS","CBOT",307,"USD",9607872,"cent/bu",5],["Nông sản","Gạo Thô","ZRE","CBOT",1733,"USD",54235968,"USD/cwt",2000],["Nông sản","Khô Đậu Tương","ZME","CBOT",1705,"USD",53359680,"USD/tấn thiếu",100],["Nông sản","Khô Đậu Tương Micro","MZM","CBOT",171,"USD",5351616,"USD/tấn thiếu",10],["Nông sản","Lúa Mỳ","ZWA","CBOT",2255,"USD",70572480,"cent/bu",50],["Nông sản","Lúa Mỳ Mini","XW","CBOT",451,"USD",14114496,"cent/bu",10],["Nông sản","Lúa Mỳ Micro","MZW","CBOT",226,"USD",7072896,"cent/bu",5],["Nông sản","Lúa mỳ Kansas","KWE","CBOT",2200,"USD",68851200,"cent/bu",50],["Nông sản","Ngô","ZCE","CBOT",1210,"USD",37868160,"cent/bu",50],["Nông sản","Ngô Mini","XC","CBOT",242,"USD",7573632,"cent/bu",10],["Nông sản","Ngô Micro","MZC","CBOT",121,"USD",3786816,"cent/bu",5],["Kim loại","Bạc","SIE","COMEX",19464,"USD",609145344,"USD/oz",5000],["Kim loại","Bạc mini","MQI","COMEX",9771,"USD",305793216,"USD/oz",2500],["Kim loại","Bạc micro","SIL","COMEX",3893,"USD",121835328,"USD/oz",1000],["Kim loại","Bạch kim","PLE","NYMEX",5668,"USD",177385728,"USD/oz",50],["Kim loại","Đồng","CPE","COMEX",12650,"USD",395894400,"USD/lb",25000],["Kim loại","Đồng mini","MQC","COMEX",6325,"USD",197947200,"USD/lb",12500],["Kim loại","Đồng micro","MHG","COMEX",1265,"USD",39589440,"USD/lb",2500],["Kim loại","Quặng sắt","FEF","SGX",836,"USD",26163456,"USD/tấn",100],["Kim loại","Nhôm COMEX","ALI","COMEX",5500,"USD",172128000,"USD/tấn",25],["Kim loại","Đồng LME","LDKZ/CAD","LME",23600,"USD",738585600,"USD/tấn",25],["Kim loại","Nhôm LME","LALZ/AHD","LME",4700,"USD",147091200,"USD/tấn",25],["Kim loại","Chì LME","LEDZ/PBD","LME",3000,"USD",93888000,"USD/tấn",25],["Kim loại","Thiếc LME","LTIZ/SND","LME",31470,"USD",984885120,"USD/tấn",5],["Kim loại","Kẽm LME","LZHD/ZDS","LME",7925,"USD",248020800,"USD/tấn",25],["Kim loại","Niken LME","LNIZ/NID","LME",10020,"USD",313585920,"USD/tấn",6],["Kim loại","Thép thanh vằn LME","SSR","LME",360,"USD",11266560,"USD/tấn",10],["Kim loại","Thép phế liệu LME","SSC","LME",260,"USD",8136960,"USD/tấn",10],["Kim loại","Thép cuộn cán nóng LME","LHC","LME",230,"USD",7198080,"",null],["Kim loại","Bạc Nano ACM","SI5CO","ACM",300,"USD",9388800,"USD/oz",100],["Kim loại","Bạch kim Nano ACM","PL1NY","ACM",522,"USD",16336512,"USD/oz",5],["Kim loại","Đồng Nano ACM","CP2CO","ACM",307,"USD",9607872,"USD/lb",1000],["Nguyên liệu CN","Bông Sợi","CTE","ICE US",2063,"USD",64563648,"cent/lb",500],["Nguyên liệu CN","Ca cao","CCE","ICE US",5885,"USD",184176960,"USD/tấn",10],["Nguyên liệu CN","Cao su RSS3","TRU","OSE",128500,"JPY",25134600,"JPY/kg",5000],["Nguyên liệu CN","Cao su TSR 20","ZFT","SGX",1012,"USD",31671552,"cent/kg",50],["Nguyên liệu CN","Cà phê Arabica","KCE","ICE US",12387,"USD",387663552,"cent/lb",375],["Nguyên liệu CN","Cà phê Robusta","LRC","ICE EU",3410,"USD",106719360,"USD/tấn",10],["Nguyên liệu CN","Dầu cọ thô","MPO","BMDX",8000,"MYR",59424000,"MYR/tấn",25],["Nguyên liệu CN","Đường 11","SBE","ICE US",1306,"USD",40872576,"cent/lb",1120],["Nguyên liệu CN","Đường Trắng","QW","ICE EU",2053,"USD",64250688,"USD/tấn",50]];
+window.bootKQ=(D,callCalc)=>{
 const FX0={USD:'26.080',JPY:'163',MYR:'6.190'};
 const EX={von:'500.000.000',loai:'Cá nhân',t:['80','60','50'],fx:{...FX0},pos:[{ma:'SI5CO',ky:'',dir:'Mua',lot:'2',f:'42,7',g:'41'}],bq:{ma:'LRC',ky:'',dir:'Mua',g:'4.050',e:[{p:'4.300',l:'1'},{p:'4.200',l:'1'},{p:'4.100',l:'2'}]},ex1:true,ex2:true};
 const KEY='may-tinh-ky-quy-v1';
@@ -214,21 +213,20 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>{if(s==null)return NaN;s=String(s).replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''||s==='-'?NaN:Number(s)};
-const vnd=x=>isFinite(x)?Math.round(x).toLocaleString('vi-VN')+' đ':'–';
-const pr=x=>{if(!isFinite(x))return '–';const a=Math.abs(x);return x.toLocaleString('vi-VN',{maximumFractionDigits:a<10?4:a<1000?2:1})};
-const pct=x=>isFinite(x)?(x*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%':'–';
-const hit=x=>x>0?pr(x):'Không chạm';
-const sg=(el,x)=>{el.textContent=vnd(x);el.className=x<0?'neg':x>0?'pos':''};
+const F=x=>typeof x==='number'&&isFinite(x);
+const vnd=x=>F(x)?Math.round(x).toLocaleString('vi-VN')+' đ':'–';
+const pr=x=>{if(!F(x))return '–';const a=Math.abs(x);return x.toLocaleString('vi-VN',{maximumFractionDigits:a<10?4:a<1000?2:1})};
+const pct=x=>F(x)?(x*100).toLocaleString('vi-VN',{maximumFractionDigits:1})+'%':'–';
+const hit=x=>!F(x)?'–':x>0?pr(x):'Không chạm';
+const sg=(el,x)=>{el.textContent=vnd(x);el.className=F(x)?(x<0?'neg':x>0?'pos':''):''};
 const spec=ma=>D.find(d=>d[2]===ma);
 const T=()=>S.t.map(v=>num(v)/100);
-const fxOf=d=>num(S.fx[d[5]]);
-const kqLot=d=>S.loai==='Doanh nghiệp'?Math.round(d[6]/1.2):d[6];
-const stat=r=>{const t=T();if(!isFinite(r))return['Chưa có vị thế','s-none'];return r>=t[0]?['An toàn','s-ok']:r>=t[1]?['Cảnh báo CAM','s-cam']:r>=t[2]?['Cảnh báo ĐỎ','s-do']:['CHÁY – bị cắt','s-chay']};
-const setSt=(el,r)=>{const[a,b]=stat(r);el.textContent=a;el.className='st '+b};
+const kqLot=d=>S.loai==='Doanh nghiệp'?(d[9]||Math.round(d[6]/1.2)):d[6];
+const setSt=(el,s)=>{s=s||['Chưa có vị thế','s-none'];el.textContent=s[0];el.className='st '+s[1]};
 const opts=sel=>{let g='',h='';for(const d of D){if(d[0]!==g){if(g)h+='</optgroup>';g=d[0];h+=`<optgroup label="${esc(g)}">`}h+=`<option value="${esc(d[2])}"${d[2]===sel?' selected':''}>${esc(d[2])} – ${esc(d[1])}</option>`}return h+'</optgroup>'};
 const scale=(el,r)=>{const t=T(),M=2,p=v=>Math.max(0,Math.min(v,M))/M*100;
 el.innerHTML=`<b style="width:${p(t[2])}%;background:var(--chay)"></b><b style="width:${p(t[1])-p(t[2])}%;background:var(--do)"></b><b style="width:${p(t[0])-p(t[1])}%;background:var(--cam)"></b><b style="flex:1;background:#2fa65a"></b>`+
-[t[2],t[0],1,2].map(v=>`<span class="tick" style="left:${p(v)}%${v>=M?';transform:translateX(-100%)':''}">${Math.round(v*100)}%</span>`).join('')+(isFinite(r)?`<i class="needle" style="left:${p(r)}%"></i>`:'')};
+[t[2],t[0],1,2].map(v=>`<span class="tick" style="left:${p(v)}%${v>=M?';transform:translateX(-100%)':''}">${Math.round(v*100)}%</span>`).join('')+(F(r)?`<i class="needle" style="left:${p(r)}%"></i>`:'')};
 
 /* tài khoản */
 const von=$('von');von.value=S.von;
@@ -277,47 +275,47 @@ $('clr2').onclick=()=>{S.bq.e=[{p:'',l:''}];S.ex2=false;drawEnt()};
 
 /* bảng */
 const tb=$('tb'),q=$('q');
-const drawTb=()=>{const f=q.value.trim().toLowerCase();tb.innerHTML=D.filter(d=>!f||(d[2]+' '+d[1]).toLowerCase().includes(f)).map(d=>`<tr><td><b>${esc(d[2])}</b></td><td>${esc(d[1])}</td><td>${esc(d[3])}</td><td>${esc(d[7]||'–')}</td><td>${vnd(d[6])}</td><td>${vnd(Math.round(d[6]/1.2))}</td><td>${d[8]==null?'<span class="warn">Chưa có đặc tả</span>':d[8].toLocaleString('vi-VN')+' '+esc(d[5])}</td></tr>`).join('')};
+const drawTb=()=>{const f=q.value.trim().toLowerCase();tb.innerHTML=D.filter(d=>!f||(d[2]+' '+d[1]).toLowerCase().includes(f)).map(d=>`<tr><td><b>${esc(d[2])}</b></td><td>${esc(d[1])}</td><td>${esc(d[3])}</td><td>${esc(d[7]||'–')}</td><td>${vnd(d[6])}</td><td>${vnd(d[9]||Math.round(d[6]/1.2))}</td><td>${d[8]==null?'<span class="warn">Chưa có đặc tả</span>':d[8].toLocaleString('vi-VN')+' '+esc(d[5])}</td></tr>`).join('')};
 q.oninput=drawTb;
 
+/* cảnh báo vượt vốn */
+const ov=(el,kq,extra)=>{const V0=num(S.von);if(!(kq>0)){el.hidden=true;return}if(!(V0>0)){el.hidden=false;el.textContent='⚠ Chưa nhập vốn tài khoản – chưa kiểm tra được ký quỹ.';return}if(kq<=V0){el.hidden=true;return}el.hidden=false;el.textContent=`⚠ Ký quỹ yêu cầu ${vnd(kq)} VƯỢT vốn ${vnd(V0)} (thiếu ${vnd(kq-V0)}). Không đủ vốn để mở khối lượng này.`+(extra||'')};
+
+/* tính: gửi máy chủ */
+let seq=0,tm=0;
+const busy=b=>document.querySelectorAll('.gauge,.kv,#cum').forEach(x=>x.style.opacity=b?'.55':'');
 function calc(){
-const t=T(),V0=num(S.von),V=isFinite(V0)?V0:0;
-/* tab 1 */
-let rows=[],sPL=0,sKQ=0;
-pl.querySelectorAll('[data-i]').forEach(c=>{const p=S.pos[c.dataset.i],d=spec(p.ma),o=k=>c.querySelector(`[data-o=${k}]`);
-const lot=num(p.lot),f=num(p.f),g=num(p.g),dir=p.dir==='Bán'?-1:1;
-o('nm').textContent=d?`${d[1]} · ${d[7]||'chưa có đơn vị'}`:(p.ma?'Sai mã':'');
-let r={c,o,ok:false};
-if(d){const kq=isFinite(lot)?lot*kqLot(d):NaN;r.kq=kq;if(isFinite(kq))sKQ+=kq;o('kq').textContent=vnd(kq);
- if(d[8]==null){o('pl').innerHTML='<span class="warn">Thiếu đặc tả</span>'}
- else if([lot,f,g].every(isFinite)){const k=d[8]*fxOf(d),v=dir*(g-f)*lot*k;sPL+=v;sg(o('pl'),v);Object.assign(r,{ok:true,g,dir,lot,k})}
- else{o('pl').textContent='–';o('pl').className=''}}
-else{['pl','kq'].forEach(k=>{o(k).textContent='–'})}
-rows.push(r)});
-const ts=(isFinite(V)?V:0)+sPL,ratio=sKQ>0?ts/sKQ:NaN;
-for(const r of rows)[0,1,2].forEach(j=>{r.o('c'+j).textContent=r.ok&&sKQ>0?hit(r.g+r.dir*(t[j]*sKQ-ts)/(r.lot*r.k)):'–'});
-$('ratio1').textContent=pct(ratio);setSt($('st1'),ratio);scale($('sc1'),ratio);
-$('r-von').textContent=vnd(V);sg($('r-pl'),sPL);$('r-ts').textContent=vnd(ts);$('r-kq').textContent=vnd(sKQ);
-$('r-nop').textContent=vnd(Math.max(0,sKQ*t[0]-ts));$('r-cam').textContent=vnd(Math.max(0,ts-sKQ*t[0]));$('r-do').textContent=vnd(Math.max(0,ts-sKQ*t[1]));
-$('sample1').textContent=S.ex1?'Số đang hiện là ví dụ':'';
-const ov=(el,kq,extra)=>{if(!(kq>0)){el.hidden=true;return}if(!(V0>0)){el.hidden=false;el.textContent='⚠ Chưa nhập vốn tài khoản – chưa kiểm tra được ký quỹ.';return}if(kq<=V0){el.hidden=true;return}el.hidden=false;el.textContent=`⚠ Ký quỹ yêu cầu ${vnd(kq)} VƯỢT vốn ${vnd(V0)} (thiếu ${vnd(kq-V0)}). Không đủ vốn để mở khối lượng này.`+(extra||'')};
-ov($('ov1'),sKQ);
-/* tab 2 */
-const d=spec(S.bq.ma),g=num(S.bq.g),dir=S.bq.dir==='Bán'?-1:1;
-$('bq-info').textContent=d?`${d[1]} · Đơn vị giá ${d[7]||'–'} · 1 đơn vị giá = ${d[8]==null?'chưa có đặc tả':d[8].toLocaleString('vi-VN')+' '+d[5]}/lot · Ký quỹ ${S.loai.toLowerCase()} ${vnd(kqLot(d))}/lot`:'';
-let L=0,PL=0,h='',avg=NaN,KQ=0;const k=d&&d[8]!=null?d[8]*fxOf(d):NaN;
-S.bq.e.forEach((x,i)=>{const p=num(x.p),l=num(x.l);if(!isFinite(p)||!isFinite(l))return;L+=l;PL+=p*l;avg=PL/L;KQ=L*(d?kqLot(d):NaN);
- const v=isFinite(g)&&isFinite(k)?dir*(g-avg)*L*k:NaN,r=KQ>0&&isFinite(v)?(V+v)/KQ:NaN,[a,b]=stat(r);
- h+=`<tr><td>Lần ${i+1}</td><td>${L.toLocaleString('vi-VN')}</td><td>${pr(avg)}</td><td>${vnd(KQ)}</td><td class="${v<0?'neg':v>0?'pos':''}">${vnd(v)}</td><td>${pct(r)}</td><td>${isFinite(r)?`<span class="st ${b}">${a}</span>`:''}</td></tr>`});
-$('cum').innerHTML=h||'<tr><td colspan="7">Nhập giá vào và số lot</td></tr>';
-const v2=L>0&&isFinite(g)&&isFinite(k)?dir*(g-avg)*L*k:NaN,ts2=V+(isFinite(v2)?v2:0),r2=KQ>0&&isFinite(v2)?ts2/KQ:NaN;
-const at=j=>L>0&&isFinite(k)&&KQ>0?hit(avg+dir*(KQ*t[j]-V)/(L*k)):'–';
-$('ratio2').textContent=pct(r2);setSt($('st2'),r2);scale($('sc2'),r2);
-$('bq-avg').textContent=L>0?`Giá bình quân ${pr(avg)} · ${L.toLocaleString('vi-VN')} lot`:'';
-$('bq-kv').innerHTML=`<dt>Tổng ký quỹ yêu cầu</dt><dd>${vnd(KQ)}</dd><dt>Lãi/lỗ tạm tính</dt><dd class="${v2<0?'neg':v2>0?'pos':''}">${vnd(v2)}</dd><dt>Tài sản ký quỹ ròng</dt><dd>${vnd(ts2)}</dd><dt>Giá thị trường chạm ngưỡng CAM</dt><dd>${at(0)}</dd><dt>Giá thị trường chạm ngưỡng ĐỎ</dt><dd>${at(1)}</dd><dt>Giá CHÁY TK</dt><dd>${at(2)}</dd><dt>Tiền cần nộp để về ngưỡng cam</dt><dd>${vnd(Math.max(0,KQ*t[0]-ts2))}</dd>`;
-$('sample2').textContent=S.ex2?'Số đang hiện là ví dụ':'';
-const kl=d?kqLot(d):0;ov($('ov2'),KQ,kl>0&&V0>0?(V0<kl?` Vốn chưa đủ ký quỹ cho 1 lot ${d[2]} (cần ${vnd(kl)}/lot).`:` Vốn hiện tại chỉ đủ ký quỹ tối đa ${Math.floor(V0/kl).toLocaleString('vi-VN')} lot ${d[2]}.`):'');
-save()}
+ pl.querySelectorAll('[data-i]').forEach(c=>{const p=S.pos[c.dataset.i],d=spec(p.ma);c.querySelector('[data-o=nm]').textContent=d?`${d[1]} · ${d[7]||'chưa có đơn vị'}`:(p.ma?'Sai mã':'')});
+ const d=spec(S.bq.ma);
+ $('bq-info').textContent=d?`${d[1]} · Đơn vị giá ${d[7]||'–'} · 1 đơn vị giá = ${d[8]==null?'chưa có đặc tả':d[8].toLocaleString('vi-VN')+' '+d[5]}/lot · Ký quỹ ${S.loai.toLowerCase()} ${vnd(kqLot(d))}/lot`:'';
+ $('sample1').textContent=S.ex1?'Số đang hiện là ví dụ':'';
+ $('sample2').textContent=S.ex2?'Số đang hiện là ví dụ':'';
+ save();busy(true);clearTimeout(tm);tm=setTimeout(go,350)}
+async function go(){const my=++seq;
+ const q={von:S.von,loai:S.loai,t:S.t,fx:S.fx,pos:S.pos.slice(0,15).map(p=>({ma:p.ma,dir:p.dir,lot:p.lot,f:p.f,g:p.g})),bq:{ma:S.bq.ma,dir:S.bq.dir,g:S.bq.g,e:S.bq.e.slice(0,20)}};
+ let R;try{R=await callCalc(q)}catch(e){R=null}
+ if(my!==seq)return;busy(false);
+ if(!R||!R.ok){$('st1').textContent=R&&R.msg?R.msg:'Không kết nối được máy chủ';$('st1').className='st s-none';return}
+ render(R)}
+function render(R){
+ const cards=pl.querySelectorAll('[data-i]');
+ R.pos.forEach((r,i)=>{const c=cards[i];if(!c)return;const o=k=>c.querySelector(`[data-o=${k}]`);
+  if(!r.has){['pl','kq','c0','c1','c2'].forEach(k=>{o(k).textContent='–';o(k).className=''});return}
+  o('kq').textContent=vnd(r.kq);
+  if(r.warn){o('pl').innerHTML='<span class="warn">Thiếu đặc tả</span>'}else if(F(r.pl))sg(o('pl'),r.pl);else{o('pl').textContent='–';o('pl').className=''}
+  [0,1,2].forEach(j=>o('c'+j).textContent=r.c?hit(r.c[j]):'–')});
+ const a=R.t1;
+ $('ratio1').textContent=pct(a.ratio);setSt($('st1'),a.st);scale($('sc1'),a.ratio);
+ $('r-von').textContent=vnd(a.von);sg($('r-pl'),a.pl);$('r-ts').textContent=vnd(a.ts);$('r-kq').textContent=vnd(a.kq);
+ $('r-nop').textContent=vnd(a.nop);$('r-cam').textContent=vnd(a.cam);$('r-do').textContent=vnd(a.do);
+ ov($('ov1'),a.kq);
+ const b=R.bq;
+ $('cum').innerHTML=b.rows.length?b.rows.map(x=>`<tr><td>Lần ${x.i+1}</td><td>${x.L.toLocaleString('vi-VN')}</td><td>${pr(x.avg)}</td><td>${vnd(x.KQ)}</td><td class="${F(x.v)?(x.v<0?'neg':x.v>0?'pos':''):''}">${vnd(x.v)}</td><td>${pct(x.r)}</td><td>${F(x.r)?`<span class="st ${x.st[1]}">${x.st[0]}</span>`:''}</td></tr>`).join(''):'<tr><td colspan="7">Nhập giá vào và số lot</td></tr>';
+ $('ratio2').textContent=pct(b.r2);setSt($('st2'),b.st);scale($('sc2'),b.r2);
+ $('bq-avg').textContent=b.L>0?`Giá bình quân ${pr(b.avg)} · ${b.L.toLocaleString('vi-VN')} lot`:'';
+ $('bq-kv').innerHTML=`<dt>Tổng ký quỹ yêu cầu</dt><dd>${vnd(b.KQ)}</dd><dt>Lãi/lỗ tạm tính</dt><dd class="${F(b.v2)?(b.v2<0?'neg':b.v2>0?'pos':''):''}">${vnd(b.v2)}</dd><dt>Tài sản ký quỹ ròng</dt><dd>${vnd(b.ts2)}</dd><dt>Giá thị trường chạm ngưỡng CAM</dt><dd>${hit(b.at[0])}</dd><dt>Giá thị trường chạm ngưỡng ĐỎ</dt><dd>${hit(b.at[1])}</dd><dt>Giá CHÁY TK</dt><dd>${hit(b.at[2])}</dd><dt>Tiền cần nộp để về ngưỡng cam</dt><dd>${vnd(b.nop)}</dd>`;
+ const d=spec(S.bq.ma),kl=d?kqLot(d):0,V0=num(S.von);
+ ov($('ov2'),b.KQ,kl>0&&V0>0?(V0<kl?` Vốn chưa đủ ký quỹ cho 1 lot ${d[2]} (cần ${vnd(kl)}/lot).`:` Vốn hiện tại chỉ đủ ký quỹ tối đa ${Math.floor(V0/kl).toLocaleString('vi-VN')} lot ${d[2]}.`):'')}
 
 /* điều hướng */
 const views=['ty-le','binh-quan','bang-ky-quy'];
@@ -327,7 +325,7 @@ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.s
 $('acc').hidden=v==='bang-ky-quy'};
 addEventListener('hashchange',route);
 drawTb();drawEnt();drawPos();route();
-}
+};
 </script>
 
 <!-- ===== CỔNG ĐĂNG KÝ & DUYỆT (PKD 08) ===== -->
@@ -381,21 +379,22 @@ const startLog=id=>{if(LA)return;LA=id;const s=snap();last=s?JSON.stringify(s):'
  const later=()=>{clearTimeout(tm);tm=setTimeout(send,15000)};
  document.addEventListener('input',later,true);document.addEventListener('click',later,true);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send()})};
-const apply=(st,id)=>{
- if(st==='Đã duyệt'){g.hidden=true;document.body.style.overflow='';startLog(id);return}
+let booted=false;
+const apply=(st,id,D)=>{
+ if(st==='Đã duyệt'&&(booted||D)){if(!booted){booted=true;window.bootKQ(D,q=>call({action:'calc',acc:id,s:JSON.stringify(q)}))}g.hidden=true;document.body.style.overflow='';startLog(id);return}
  g.hidden=false;document.body.style.overflow='hidden';
  if(st==='Chờ duyệt'){f.hidden=true;x.hidden=false;show('Đăng ký của tài khoản '+id+' đang chờ duyệt. Vui lòng liên hệ chuyên viên PKD 08 để được kích hoạt, sau đó tải lại trang.','wait')}
  else if(st==='Khóa'){f.hidden=true;x.hidden=false;show('Tài khoản '+id+' hiện không được sử dụng công cụ. Vui lòng liên hệ PKD 08.','err')}
  else{f.hidden=false;x.hidden=true;show('')}
 };
-const check=async acc=>{try{const r=await call({action:'check',acc});apply(r.status,acc)}catch(e){g.hidden=false;f.hidden=true;show('Không kết nối được máy chủ. Vui lòng tải lại trang.','err')}};
+const check=async acc=>{try{const r=await call({action:'check',acc});apply(r.status,acc,r.D)}catch(e){g.hidden=false;f.hidden=true;show('Không kết nối được máy chủ. Vui lòng tải lại trang.','err')}};
 if(API&&!API.startsWith('__')){
  const p=localStorage.getItem(PK);
  g.hidden=false;document.body.style.overflow='hidden';
  if(p){f.hidden=true;show('Đang kiểm tra…');check(p)}
  f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));d.acc=d.acc.toUpperCase().replace(/[^0-9A-Z]/g,'');d.phone=(d.phone||'').replace(/\D/g,'');
   if(d.acc.length<6){show('Số tài khoản chưa đúng.','err');return}
-  show('Đang gửi…');try{const r=await call({action:'register',...d});localStorage.setItem(PK,d.acc);apply(r.status,d.acc)}catch(e){show('Gửi không thành công, vui lòng thử lại.','err')}});
+  show('Đang gửi…');try{const r=await call({action:'register',...d});localStorage.setItem(PK,d.acc);apply(r.status,d.acc,r.D)}catch(e){show('Gửi không thành công, vui lòng thử lại.','err')}});
  x.addEventListener('click',()=>{localStorage.removeItem(PK);apply('',' ')});
 }
 }
