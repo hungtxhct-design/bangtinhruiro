@@ -341,7 +341,7 @@ drawTb();drawEnt();drawPos();route();
 </style>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t"><div class="box">
 <h2 id="gate-t">Máy tính <i>ký quỹ</i></h2>
-<p>Vui lòng đăng ký để sử dụng. Tài khoản được kích hoạt sau khi chuyên viên duyệt.</p>
+<p>Vui lòng đăng ký để sử dụng. Tài khoản được kích hoạt sau khi chuyên viên duyệt. Số liệu bạn nhập vào máy tính sẽ được lưu để chuyên viên PKD 08 hỗ trợ quản trị rủi ro.</p>
 <form id="gate-f">
 <label>Họ và tên<input name="name" required autocomplete="name"></label>
 <label>Số tài khoản giao dịch<input name="acc" required autocapitalize="characters"></label>
@@ -360,8 +360,23 @@ const PK='pkd8-gate-acc';
 const g=document.getElementById('gate'),f=document.getElementById('gate-f'),m=document.getElementById('gate-m'),x=document.getElementById('gate-x');
 const show=(t,c)=>{m.textContent=t;m.className='msg '+(c||'');m.hidden=!t};
 const call=async q=>{const r=await fetch(API+'?'+new URLSearchParams(q));return r.json()};
+const N=s=>{s=String(s||'').replace(/[^\d,\-]/g,'').replace(',','.');return s&&s!=='-'?s:''};
+const P=s=>{const v=N(s);return v===''?'':String(Number(v)/100)};
+const snap=()=>{let S;try{S=JSON.parse(localStorage.getItem('may-tinh-ky-quy-v1'))}catch(e){}if(!S)return null;
+ const t=id=>(document.getElementById(id)||{}).textContent||'';
+ const pos=S.ex1?'':(S.pos||[]).filter(p=>p.ma&&(p.lot||p.f||p.g)).map(p=>p.ma+(p.ky?' '+p.ky:'')+' '+p.dir+' '+(p.lot||'?')+' lot, vào '+(p.f||'?')+' → TT '+(p.g||'?')).join('; ');
+ const e=S.ex2?[]:((S.bq&&S.bq.e)||[]).filter(x=>x.p&&x.l);
+ const bq=e.length?S.bq.ma+(S.bq.ky?' '+S.bq.ky:'')+' '+S.bq.dir+': '+e.map(x=>x.p+'×'+x.l).join(', ')+' → '+t('bq-avg')+' · TT '+(S.bq.g||'?'):'';
+ return {loai:S.loai||'',von:N(S.von),pos,pl:pos?N(t('r-pl')):'',kq:pos?N(t('r-kq')):'',r:pos?P(t('ratio1')):'',st:pos?t('st1'):'',bq,r2:bq?P(t('ratio2')):'',st2:bq?t('st2'):''}};
+let LA='',last='',tm=0;
+const send=()=>{clearTimeout(tm);const s=snap();if(!s||!LA||(!s.pos&&!s.bq))return;const k=JSON.stringify(s);if(k===last)return;last=k;
+ fetch(API+'?'+new URLSearchParams({action:'log',acc:LA,...s}),{keepalive:true}).catch(()=>{})};
+const startLog=id=>{if(LA)return;LA=id;const s=snap();last=s?JSON.stringify(s):'';
+ const later=()=>{clearTimeout(tm);tm=setTimeout(send,15000)};
+ document.addEventListener('input',later,true);document.addEventListener('click',later,true);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send()})};
 const apply=(st,id)=>{
- if(st==='Đã duyệt'){g.hidden=true;document.body.style.overflow='';return}
+ if(st==='Đã duyệt'){g.hidden=true;document.body.style.overflow='';startLog(id);return}
  g.hidden=false;document.body.style.overflow='hidden';
  if(st==='Chờ duyệt'){f.hidden=true;x.hidden=false;show('Đăng ký của tài khoản '+id+' đang chờ duyệt. Vui lòng liên hệ chuyên viên PKD 08 để được kích hoạt, sau đó tải lại trang.','wait')}
  else if(st==='Khóa'){f.hidden=true;x.hidden=false;show('Tài khoản '+id+' hiện không được sử dụng công cụ. Vui lòng liên hệ PKD 08.','err')}
