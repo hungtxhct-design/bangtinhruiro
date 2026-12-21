@@ -39,7 +39,7 @@ nav a[aria-current]{color:#fff;border-color:var(--acc)}
 <p style="margin:0 0 4px;color:#b9bcc2;font-weight:700">bangtinhruiro</p>
 <h1>Máy tính <i>ký quỹ</i></h1>
 <p id="meta">Mức ký quỹ MXV áp dụng từ phiên 15/12/2026 · Số liệu bạn nhập chỉ lưu trên máy này</p>
-<nav><a href="#ty-le">Tỉ lệ ký quỹ</a><a href="#binh-quan">Bình quân giá</a><a href="#bang-ky-quy">Bảng ký quỹ MXV</a></nav>
+<nav><a href="#ty-le">Tỉ lệ ký quỹ</a><a href="#binh-quan">Bình quân giá</a><a href="#khach">Danh sách khách</a><a href="#bang-ky-quy">Bảng ký quỹ MXV</a></nav>
 </div></header>
 
 <style>
@@ -59,6 +59,13 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;min-height:44px;di
 </style>
 <main class="wrap">
 
+<section class="card" id="khbar">
+<div class="row" style="align-items:flex-end">
+<label style="flex:1 1 240px">Khách hàng đang tính<select id="kh-sel"></select></label>
+<div class="row" style="justify-content:flex-start"><button id="kh-add">+ Thêm khách</button><button id="kh-ren">Đổi tên</button><button id="kh-del" style="color:#d92d20">Xóa khách</button></div>
+</div>
+<p class="note">Mỗi khách lưu riêng vốn, vị thế và bình quân giá. Xem nhanh tỉ lệ của tất cả khách ở mục <a href="#khach">Danh sách khách</a>.</p>
+</section>
 <section class="card" id="acc">
 <h2>Tài khoản</h2>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))">
@@ -167,6 +174,14 @@ td .st{font-size:12px;padding:3px 8px}
 </section>
 </div>
 
+<div class="view" id="v-khach" hidden>
+<section class="card">
+<div class="row" style="margin-bottom:10px"><h2 style="margin:0">Tất cả khách hàng</h2><button id="kh-run">Cập nhật tỉ lệ</button></div>
+<table class="stack"><thead><tr><th>Khách</th><th>Vốn</th><th>Lãi/lỗ</th><th>KQ yêu cầu</th><th>Tỉ lệ</th><th>Trạng thái</th><th></th></tr></thead><tbody id="kh-tb"></tbody></table>
+<p class="note">Sắp xếp từ khách rủi ro nhất. Tỉ lệ tính theo các vị thế ở tab Tỉ lệ ký quỹ của từng khách, với giá thị trường nhập lần cuối. Bấm "Mở" để vào sửa số của khách đó.</p>
+</section>
+</div>
+
 <div class="view" id="v-bang-ky-quy" hidden>
 <section class="card">
 <h2>Tỷ giá quy đổi</h2>
@@ -206,10 +221,14 @@ window.bootKQ=(D,callCalc)=>{
 const FX0={USD:'26.080',JPY:'163',MYR:'6.190'};
 const EX={von:'500.000.000',loai:'Cá nhân',t:['80','60','50'],fx:{...FX0},pos:[{ma:'SI5CO',ky:'',dir:'Mua',lot:'2',f:'42,7',g:'41'}],bq:{ma:'LRC',ky:'',dir:'Mua',g:'4.050',e:[{p:'4.300',l:'1'},{p:'4.200',l:'1'},{p:'4.100',l:'2'}]},ex1:true,ex2:true};
 const KEY='may-tinh-ky-quy-v1';
-let S=null;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.pos)S=JSON.parse(JSON.stringify(EX));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const KEY2='may-tinh-ky-quy-kh-v1';
+let S=null,K=null;
+try{K=JSON.parse(localStorage.getItem(KEY2))}catch(e){}
+if(!K||!Array.isArray(K.list)||!K.list.length){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.pos)S=JSON.parse(JSON.stringify(EX));K={cur:0,list:[{name:'Khách 1',S}]}}
+if(!(K.cur>=0&&K.cur<K.list.length))K.cur=0;
+S=K.list[K.cur].S;
+const save=()=>{K.list[K.cur].S=S;try{localStorage.setItem(KEY2,JSON.stringify(K));localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const blankS=()=>({von:'',loai:'Cá nhân',t:[...S.t],fx:{...S.fx},pos:[{ma:'',ky:'',dir:'Mua',lot:'',f:'',g:''}],bq:{ma:'LRC',ky:'',dir:'Mua',g:'',e:[{p:'',l:''}]},ex1:false,ex2:false});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>{if(s==null)return NaN;s=String(s).replace(/\s/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''||s==='-'?NaN:Number(s)};
@@ -283,6 +302,7 @@ const ov=(el,kq,extra)=>{const V0=num(S.von);if(!(kq>0)){el.hidden=true;return}i
 
 /* tính: gửi máy chủ */
 let seq=0,tm=0;
+const qOf=S=>({von:S.von,loai:S.loai,t:S.t,fx:S.fx,pos:S.pos.slice(0,15).map(p=>({ma:p.ma,dir:p.dir,lot:p.lot,f:p.f,g:p.g})),bq:{ma:S.bq.ma,dir:S.bq.dir,g:S.bq.g,e:S.bq.e.slice(0,20)}});
 const busy=b=>document.querySelectorAll('.gauge,.kv,#cum').forEach(x=>x.style.opacity=b?'.55':'');
 function calc(){
  pl.querySelectorAll('[data-i]').forEach(c=>{const p=S.pos[c.dataset.i],d=spec(p.ma);c.querySelector('[data-o=nm]').textContent=d?`${d[1]} · ${d[7]||'chưa có đơn vị'}`:(p.ma?'Sai mã':'')});
@@ -292,8 +312,7 @@ function calc(){
  $('sample2').textContent=S.ex2?'Số đang hiện là ví dụ':'';
  save();busy(true);clearTimeout(tm);tm=setTimeout(go,350)}
 async function go(){const my=++seq;
- const q={von:S.von,loai:S.loai,t:S.t,fx:S.fx,pos:S.pos.slice(0,15).map(p=>({ma:p.ma,dir:p.dir,lot:p.lot,f:p.f,g:p.g})),bq:{ma:S.bq.ma,dir:S.bq.dir,g:S.bq.g,e:S.bq.e.slice(0,20)}};
- let R;try{R=await callCalc(q)}catch(e){R=null}
+ let R;try{R=await callCalc(qOf(S))}catch(e){R=null}
  if(my!==seq)return;busy(false);
  if(!R||!R.ok){$('st1').textContent=R&&R.msg?R.msg:'Không kết nối được máy chủ';$('st1').className='st s-none';return}
  render(R)}
@@ -317,14 +336,35 @@ function render(R){
  const d=spec(S.bq.ma),kl=d?kqLot(d):0,V0=num(S.von);
  ov($('ov2'),b.KQ,kl>0&&V0>0?(V0<kl?` Vốn chưa đủ ký quỹ cho 1 lot ${d[2]} (cần ${vnd(kl)}/lot).`:` Vốn hiện tại chỉ đủ ký quỹ tối đa ${Math.floor(V0/kl).toLocaleString('vi-VN')} lot ${d[2]}.`):'')}
 
+/* nhiều khách */
+const ksel=$('kh-sel');
+const drawK=()=>{ksel.innerHTML=K.list.map((k,i)=>`<option value="${i}"${i===K.cur?' selected':''}>${esc(k.name)}</option>`).join('')};
+const loadS=()=>{von.value=S.von||'';segSet(loai,S.loai);document.querySelectorAll('[data-t]').forEach(i=>i.value=S.t[i.dataset.t]);document.querySelectorAll('[data-fx]').forEach(i=>i.value=S.fx[i.dataset.fx]);
+ bqMa.innerHTML=opts(S.bq.ma);segSet(bqDir,S.bq.dir);bqG.value=S.bq.g||'';bqKy.value=S.bq.ky||'';drawEnt();drawPos()};
+const switchTo=i=>{save();const t=S.t,fx=S.fx;K.cur=i;S=K.list[i].S;S.t=t;S.fx=fx;drawK();loadS()};
+const askName=(d)=>{const n=prompt('Tên khách (ví dụ: Anh Nam – TK 012C...)',d||'');return n==null?null:(n.trim().slice(0,60)||null)};
+ksel.onchange=()=>switchTo(+ksel.value);
+$('kh-add').onclick=()=>{const n=askName('Khách '+(K.list.length+1));if(!n)return;save();K.list.push({name:n,S:blankS()});switchTo(K.list.length-1)};
+$('kh-ren').onclick=()=>{const n=askName(K.list[K.cur].name);if(!n)return;K.list[K.cur].name=n;save();drawK()};
+$('kh-del').onclick=()=>{if(K.list.length<2){alert('Cần giữ ít nhất 1 khách.');return}if(!confirm('Xóa khách "'+K.list[K.cur].name+'" và toàn bộ số liệu của khách này?'))return;K.list.splice(K.cur,1);K.cur=0;S=K.list[0].S;save();drawK();loadS()};
+const ktb=$('kh-tb');let kseq=0;
+const runAll=async()=>{save();const my=++kseq;const rows=K.list.map((k,i)=>({i,name:k.name,von:num(k.S.von),R:null}));
+ ktb.innerHTML='<tr><td colspan="7">Đang tính…</td></tr>';
+ for(const r of rows){try{r.R=await callCalc(qOf({...K.list[r.i].S,t:S.t,fx:S.fx}))}catch(e){}if(my!==kseq)return}
+ const key=r=>r.R&&r.R.ok&&F(r.R.t1.ratio)?r.R.t1.ratio:Infinity;rows.sort((a,b)=>key(a)-key(b));
+ ktb.innerHTML=rows.map(r=>{const a=r.R&&r.R.ok?r.R.t1:null;const st=a?a.st:['Không tính được','s-none'];const over=a&&a.kq>0&&F(r.von)&&a.kq>r.von;
+  return `<tr><td><b>${esc(r.name)}</b>${r.i===K.cur?' <span class="note">(đang mở)</span>':''}</td><td>${vnd(r.von)}</td><td class="${a&&F(a.pl)?(a.pl<0?'neg':a.pl>0?'pos':''):''}">${a?vnd(a.pl):'–'}</td><td>${a?vnd(a.kq):'–'}${over?' <span class="warn">vượt vốn</span>':''}</td><td>${a?pct(a.ratio):'–'}</td><td><span class="st ${st[1]}">${esc(st[0])}</span></td><td><button data-open="${r.i}" style="min-height:36px">Mở</button></td></tr>`}).join('')};
+ktb.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;switchTo(+b.dataset.open);location.hash='#ty-le'});
+$('kh-run').onclick=runAll;
+
 /* điều hướng */
-const views=['ty-le','binh-quan','bang-ky-quy'];
+const views=['ty-le','binh-quan','khach','bang-ky-quy'];
 const route=()=>{const h=location.hash.slice(1),v=views.includes(h)?h:'ty-le';
 views.forEach(x=>$('v-'+x).hidden=x!==v);
 document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-$('acc').hidden=v==='bang-ky-quy'};
+$('acc').hidden=v==='bang-ky-quy'||v==='khach';$('khbar').hidden=v==='bang-ky-quy'||v==='khach';if(v==='khach')runAll()};
 addEventListener('hashchange',route);
-drawTb();drawEnt();drawPos();route();
+drawK();drawTb();drawEnt();drawPos();route();
 };
 </script>
 
@@ -366,11 +406,11 @@ const show=(t,c)=>{m.textContent=t;m.className='msg '+(c||'');m.hidden=!t};
 const call=async q=>{const r=await fetch(API+'?'+new URLSearchParams(q));return r.json()};
 const N=s=>{s=String(s||'').replace(/[^\d,\-]/g,'').replace(',','.');return s&&s!=='-'?s:''};
 const P=s=>{const v=N(s);return v===''?'':String(Number(v)/100)};
-const snap=()=>{let S;try{S=JSON.parse(localStorage.getItem('may-tinh-ky-quy-v1'))}catch(e){}if(!S)return null;
+const snap=()=>{let S,kh='';try{S=JSON.parse(localStorage.getItem('may-tinh-ky-quy-v1'));const K=JSON.parse(localStorage.getItem('may-tinh-ky-quy-kh-v1')||'null');if(K&&K.list[K.cur])kh=K.list[K.cur].name}catch(e){}if(!S)return null;const tg=kh?'['+kh+'] ':'';
  const t=id=>(document.getElementById(id)||{}).textContent||'';
- const pos=S.ex1?'':(S.pos||[]).filter(p=>p.ma&&(p.lot||p.f||p.g)).map(p=>p.ma+(p.ky?' '+p.ky:'')+' '+p.dir+' '+(p.lot||'?')+' lot, vào '+(p.f||'?')+' → TT '+(p.g||'?')).join('; ');
+ const pos0=S.ex1?'':(S.pos||[]).filter(p=>p.ma&&(p.lot||p.f||p.g)).map(p=>p.ma+(p.ky?' '+p.ky:'')+' '+p.dir+' '+(p.lot||'?')+' lot, vào '+(p.f||'?')+' → TT '+(p.g||'?')).join('; ');const pos=pos0&&tg+pos0;
  const e=S.ex2?[]:((S.bq&&S.bq.e)||[]).filter(x=>x.p&&x.l);
- const bq=e.length?S.bq.ma+(S.bq.ky?' '+S.bq.ky:'')+' '+S.bq.dir+': '+e.map(x=>x.p+'×'+x.l).join(', ')+' → '+t('bq-avg')+' · TT '+(S.bq.g||'?'):'';
+ const bq=e.length?tg+S.bq.ma+(S.bq.ky?' '+S.bq.ky:'')+' '+S.bq.dir+': '+e.map(x=>x.p+'×'+x.l).join(', ')+' → '+t('bq-avg')+' · TT '+(S.bq.g||'?'):'';
  return {loai:S.loai||'',von:N(S.von),pos,pl:pos?N(t('r-pl')):'',kq:pos?N(t('r-kq')):'',r:pos?P(t('ratio1')):'',st:pos?t('st1'):'',bq,r2:bq?P(t('ratio2')):'',st2:bq?t('st2'):''}};
 let LA='',last='',tm=0;
 const send=()=>{clearTimeout(tm);const s=snap();if(!s||!LA||(!s.pos&&!s.bq))return;const k=JSON.stringify(s);if(k===last)return;last=k;
